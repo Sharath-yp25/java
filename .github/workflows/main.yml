@@ -1,0 +1,19 @@
+name: Java project pipeline
+on:
+  push:
+    branches:
+      - master
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Cloning github repository
+        uses: actions/checkout@v2.8.0
+
+      - name: Build the image from dockerfile
+        run: docker build -t java-img:v1 .
+
+      - name: Create a container for java project
+        run: docker run --name java-con1 java-img:v1
+      
